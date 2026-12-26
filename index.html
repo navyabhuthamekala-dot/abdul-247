@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090912" />
+  <meta name="description" content="ABDUL 24/7 - Personal lifestyle tracker" />
+  <title>ABDUL 24/7 — My Life. My Rules. My Journey.</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">A<small>♛</small></span>
+        <span><b>ABDUL</b><em>24/7</em></span>
+      </a>
+      <div class="nav-label">PERSONAL SPACE</div>
+      <nav id="nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="routine"><span>◷</span> Daily timeline</button>
+        <button class="nav-link" data-page="habits"><span>✦</span> Habits</button>
+        <button class="nav-link" data-page="fitness"><span>♡</span> Health & fitness</button>
+        <button class="nav-link" data-page="goals"><span>◎</span> Goals</button>
+        <button class="nav-link" data-page="money"><span>₹</span> Money</button>
+        <button class="nav-link" data-page="diary"><span>✎</span> Personal diary</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports & reality check</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-quote">“Small steps. Better days.”</div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Your overview</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="today-text">YOUR PERSONAL SPACE</span><button class="avatar" id="profileBtn">A</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div>
+            <div class="eyebrow purple">YOUR DAY, YOUR WAY</div>
+            <h2>Welcome back, <span id="welcomeName">Abdul</span><span class="wave"> ✦</span></h2>
+            <p>Make today count. Track your habits, celebrate progress and keep moving forward.</p>
+            <button class="primary-btn" data-goto="routine">＋ Add today's activity</button>
+          </div>
+          <div class="hero-emblem"><div class="moon"></div><div class="hero-a">A<span>♛</span></div><div class="hero-sub">24 / 7</div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h3>Today's snapshot</h3></div><span class="muted" id="snapshotDate"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card score-card"><div class="stat-top"><span>Daily score</span><span class="stat-icon">✧</span></div><strong id="dashScore">0<span>/100</span></strong><div class="progress"><i id="scoreBar"></i></div><small id="scoreCaption">Add your activities to calculate your score</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Activities</span><span class="stat-icon">◷</span></div><strong id="dashActivities">0</strong><small>Recorded today</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Goals done</span><span class="stat-icon">◎</span></div><strong id="dashGoals">0/0</strong><small>Today's goal progress</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Spent today</span><span class="stat-icon">₹</span></div><strong id="dashSpent">₹0</strong><small>Personal expenses</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><div class="eyebrow">YOUR SCHEDULE</div><h3>Today's timeline</h3></div><button class="text-btn" data-goto="routine">View all ↗</button></div>
+            <div id="dashTimeline" class="timeline-list empty-state">No activities added yet. Add your first activity.</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="eyebrow">STAY ON TRACK</div><h3>Today's goals</h3></div><button class="text-btn" data-goto="goals">Manage ↗</button></div>
+            <div id="dashGoalsList" class="goal-list empty-state">No goals added yet.</div>
+          </article>
+        </div>
+        <article class="panel reality-preview">
+          <div><div class="eyebrow purple">A MOMENT TO REFLECT</div><h3>Today's reality check</h3><p id="realityText">Your day summary will appear here once you start recording activities.</p></div>
+          <button class="secondary-btn" data-goto="reports">See my reality check ↗</button>
+        </article>
+      </section>
+
+      <section class="page" id="page-routine">
+        <div class="page-intro"><div><div class="eyebrow purple">MORNING TO NIGHT</div><h2>Your daily timeline</h2><p>Record how you spend your time. Your timeline is saved on this device.</p></div><button class="primary-btn" id="addActivityBtn">＋ Add activity</button></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Activities for <span id="routineDate"></span></h3><input type="date" id="activityDate" class="date-input"></div>
+          <div id="activityList" class="activity-list empty-state">No activities for this date. Add one to get started.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-intro"><div><div class="eyebrow purple">SMALL ACTIONS ADD UP</div><h2>Personal habits</h2><p>Track habits honestly and notice patterns over time — without judgement.</p></div><button class="primary-btn" id="addHabitBtn">＋ Add habit</button></div>
+        <div class="habit-grid" id="habitGrid"></div>
+        <div class="panel"><div class="panel-head"><h3>Habit log</h3><span class="muted">Today's entries</span></div><div id="habitLog" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page" id="page-fitness">
+        <div class="page-intro"><div><div class="eyebrow purple">MOVE • REST • RECOVER</div><h2>Health & fitness</h2><p>Keep a simple record of workouts, water, sleep and wellness.</p></div><button class="primary-btn" id="addFitnessBtn">＋ Add record</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="muted">Workout minutes today</span><strong id="workoutTotal">0</strong><small>Minutes recorded</small></article>
+          <article class="stat-card"><span class="muted">Water today</span><strong id="waterTotal">0 <span>ml</span></strong><small>From your entries</small></article>
+          <article class="stat-card"><span class="muted">Sleep last recorded</span><strong id="sleepTotal">—</strong><small>Hours</small></article>
+          <article class="stat-card"><span class="muted">Latest weight</span><strong id="weightTotal">—</strong><small>Optional record</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Fitness history</h3></div><div id="fitnessList" class="activity-list empty-state">No health records yet.</div></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-intro"><div><div class="eyebrow purple">KEEP YOUR DIRECTION</div><h2>Personal goals</h2><p>Choose meaningful goals and mark progress as you go.</p></div><button class="primary-btn" id="addGoalBtn">＋ Add goal</button></div>
+        <div class="goal-summary panel"><div><div class="eyebrow">OVERALL PROGRESS</div><h3 id="goalSummary">0 of 0 goals completed</h3></div><div class="progress wide"><i id="goalBar"></i></div></div>
+        <div id="goalGrid" class="goal-grid"></div>
+      </section>
+
+      <section class="page" id="page-money">
+        <div class="page-intro"><div><div class="eyebrow purple">BE MINDFUL WITH MONEY</div><h2>Personal money</h2><p>Track pocket money, spending and savings. Keep it personal and simple.</p></div><button class="primary-btn" id="addMoneyBtn">＋ Add transaction</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="muted">Money received</span><strong id="moneyIn">₹0</strong></article>
+          <article class="stat-card"><span class="muted">Money spent</span><strong id="moneyOut">₹0</strong></article>
+          <article class="stat-card"><span class="muted">Balance</span><strong id="moneyBalance">₹0</strong></article>
+          <article class="stat-card"><span class="muted">Transactions</span><strong id="moneyCount">0</strong></article>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Transaction history</h3></div><div id="moneyList" class="activity-list empty-state">No transactions recorded yet.</div></div>
+      </section>
+
+      <section class="page" id="page-diary">
+        <div class="page-intro"><div><div class="eyebrow purple">YOUR PRIVATE SPACE</div><h2>Personal diary</h2><p>Write down thoughts, memories, wins and things you want to improve.</p></div></div>
+        <div class="panel diary-panel">
+          <label for="diaryDate">Entry date</label><input type="date" id="diaryDate" class="date-input"/>
+          <label for="diaryMood">How was your day?</label><select id="diaryMood" class="field"><option>Choose a mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Challenging</option></select>
+          <label for="diaryText">Your thoughts</label><textarea id="diaryText" class="field textarea" placeholder="What happened today? What made you happy? What did you learn?"></textarea>
+          <button class="primary-btn" id="saveDiaryBtn">Save diary entry</button>
+          <div class="divider"></div><h3>Previous entries</h3><div id="diaryEntries" class="activity-list empty-state">Your saved entries will appear here.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-intro"><div><div class="eyebrow purple">HONEST REFLECTION</div><h2>Reports & reality check</h2><p>Understand your day using the activities you actually recorded.</p></div><button class="secondary-btn" id="exportBtn">↓ Export data</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="muted">Recorded time</span><strong id="reportTime">0h</strong><small>From timeline entries</small></article>
+          <article class="stat-card"><span class="muted">Productive / personal</span><strong id="reportProductive">0h</strong><small>Activities marked productive</small></article>
+          <article class="stat-card"><span class="muted">Entertainment</span><strong id="reportFun">0h</strong><small>Entertainment and social</small></article>
+          <article class="stat-card"><span class="muted">Screen time</span><strong id="reportScreen">0h</strong><small>Recorded screen activities</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><h3>Today's time breakdown</h3></div><div id="timeBreakdown" class="breakdown"></div></article>
+          <article class="panel"><div class="panel-head"><h3>Today's reality check</h3></div><div id="realityDetail" class="reality-detail"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><h3>Weekly daily scores</h3><span class="muted">Based on recorded goals and routines</span></div><div id="weeklyBars" class="weekly-bars"></div></article>
+        <article class="panel"><div class="panel-head"><h3>Tomorrow's gentle suggestions</h3></div><div id="suggestions" class="suggestions"></div></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><div class="eyebrow purple">MAKE IT YOURS</div><h2>Settings</h2><p>Personalise your space and manage your saved data.</p></div></div>
+        <div class="panel settings-panel">
+          <label for="userName">Your name</label><input id="userName" class="field" maxlength="30" placeholder="Abdul"/>
+          <label for="userAge">Age</label><input id="userAge" class="field" type="number" min="13" max="100" value="22"/>
+          <label class="toggle-row"><span>Dark appearance</span><input type="checkbox" id="darkToggle" checked/></label>
+          <button class="primary-btn" id="saveSettingsBtn">Save settings</button>
+          <div class="divider"></div><h3>Data & privacy</h3><p class="muted">Your entries are saved in this browser using local storage. They are not synced to other devices.</p>
+          <button class="secondary-btn" id="backupBtn">Download backup</button>
+          <button class="danger-btn" id="clearBtn">Clear all app data</button>
+        </div>
+      </section>
+      <footer>ABDUL 24/7 <span>•</span> MY LIFE. MY RULES. MY JOURNEY.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close-btn" id="closeModal">×</button></div>
+      <form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

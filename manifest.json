@@ -1,0 +1,17 @@
+{
+  "name": "ABDUL 24/7 \u2014 Personal Life Tracker",
+  "short_name": "ABDUL 24/7",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090911",
+  "theme_color": "#090912",
+  "description": "Personal lifestyle, habits, goals and daily routine tracker.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
